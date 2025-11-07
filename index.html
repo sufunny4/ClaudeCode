@@ -3,42 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>番茄鐘 - Pomodoro Timer</title>
+    <title>待辦事項 - Todo List</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
-        <h1>番茄鐘</h1>
+        <h1>待辦事項</h1>
 
-        <div class="timer-display">
-            <div class="time" id="time">25:00</div>
-            <div class="session-label" id="sessionLabel">工作時間</div>
+        <div class="input-section">
+            <input
+                type="text"
+                id="todoInput"
+                placeholder="輸入新的待辦事項..."
+                autocomplete="off"
+            >
+            <button id="addBtn" class="btn btn-add">新增</button>
         </div>
 
-        <div class="progress-ring">
-            <svg width="300" height="300">
-                <circle cx="150" cy="150" r="140" class="progress-ring-circle-bg"></circle>
-                <circle cx="150" cy="150" r="140" class="progress-ring-circle" id="progressCircle"></circle>
-            </svg>
+        <div class="filter-section">
+            <button class="filter-btn active" data-filter="all">全部 (<span id="allCount">0</span>)</button>
+            <button class="filter-btn" data-filter="active">進行中 (<span id="activeCount">0</span>)</button>
+            <button class="filter-btn" data-filter="completed">已完成 (<span id="completedCount">0</span>)</button>
         </div>
 
-        <div class="controls">
-            <button id="startBtn" class="btn btn-start">開始</button>
-            <button id="pauseBtn" class="btn btn-pause" disabled>暫停</button>
-            <button id="resetBtn" class="btn btn-reset">重置</button>
-        </div>
+        <ul id="todoList" class="todo-list">
+            <!-- Todo items will be inserted here -->
+        </ul>
 
-        <div class="mode-selector">
-            <button class="mode-btn active" data-mode="work">工作 (25分)</button>
-            <button class="mode-btn" data-mode="shortBreak">短休息 (5分)</button>
-            <button class="mode-btn" data-mode="longBreak">長休息 (15分)</button>
-        </div>
-
-        <div class="stats">
-            <div class="stat-item">
-                <span class="stat-label">完成番茄數</span>
-                <span class="stat-value" id="pomodoroCount">0</span>
+        <div class="bottom-section">
+            <div class="task-counter">
+                剩餘 <span id="remainingCount">0</span> 項待辦
             </div>
+            <button id="clearCompleted" class="btn btn-clear">清除已完成</button>
         </div>
     </div>
 
